@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0F2537">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DwellSafe">
+  <title>DwellSafe — Aging-in-Place &amp; ADA Home Auditor</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/jspdf.umd.min.js" defer></script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Clinical Navigation Bar -->
+    <header class="top-nav" role="banner">
+      <div class="nav-left">
+        <button id="btn-nav-back" class="nav-back-btn hidden" type="button" aria-label="Go back">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          <span>Back</span>
+        </button>
+        <h1 class="brand-title">DwellSafe</h1>
+      </div>
+      <div class="nav-right">
+        <div id="offline-status-pill" class="status-pill" role="status" aria-live="polite">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="#4ADE80" stroke-width="1.5"/>
+            <circle cx="8" cy="8" r="4" fill="#4ADE80"/>
+          </svg>
+          <span id="offline-status-text">Local-Only • Offline Ready</span>
+        </div>
+        <button id="btn-open-profile" class="icon-btn" type="button" aria-label="Inspector Profile Settings">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content" id="main-content">
+      <!-- ============================================================
+           SCREEN 1: ASSESSMENTS DASHBOARD
+           ============================================================ -->
+      <section id="screen-dashboard" class="screen active" aria-labelledby="dash-heading">
+        <div class="screen-header">
+          <h2 id="dash-heading" class="screen-title">Assessments Dashboard</h2>
+          <p class="screen-subtitle">Aging-in-Place &amp; ADA Home Accessibility Audits</p>
+        </div>
+
+        <div id="pwa-install-banner" class="advisory-banner info-banner hidden">
+          <span>Tip: Add DwellSafe to your Home Screen for standalone offline mode and iOS local storage protection.</span>
+        </div>
+
+        <button id="btn-start-new-audit" class="btn btn-primary" type="button">
+          + Start New Home Audit
+        </button>
+
+        <div id="saved-audits-list" aria-live="polite"></div>
+
+        <div class="card">
+          <h3 class="card-title">Local Database Utilities</h3>
+          <div class="btn-row">
+            <button id="btn-dash-export-json" class="btn btn-secondary btn-sm" type="button">Export Backup (.json)</button>
+            <button id="btn-dash-import-json" class="btn btn-secondary btn-sm" type="button">Import Backup (.json)</button>
+            <input id="input-import-json" type="file" accept="application/json,.json" class="hidden">
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 2: NEW HOME AUDIT & MOBILITY PROFILE SETUP
+           ============================================================ -->
+      <section id="screen-new-audit" class="screen" aria-labelledby="new-audit-heading">
+        <div class="screen-header">
+          <h2 id="new-audit-heading" class="screen-title">New Home Audit Setup</h2>
+          <p class="screen-subtitle">Configure property type, mobility tolerances, and room zones.</p>
+        </div>
+
+        <form id="form-new-audit" class="card" novalidate>
+          <div class="form-group">
+            <label for="input-client-label" class="form-label">Client / Property Identifier</label>
+            <input id="input-client-label" class="form-input" type="text" placeholder="e.g., Test Facility 1 or 142 Oak Ave" required>
+          </div>
+
+          <div class="form-group">
+            <label for="select-structure-type" class="form-label">Structure Type</label>
+            <select id="select-structure-type" class="form-select">
+              <option value="Single-Family">Single-Family</option>
+              <option value="Multi-Story Detached">Multi-Story Detached</option>
+              <option value="Condominium">Condominium</option>
+              <option value="Apartment">Apartment</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Mobility Profile Selector</span>
+            <div id="mobility-profile-group" class="radio-card-list" role="radiogroup" aria-label="Mobility Profile">
+              <label class="radio-card selected">
+                <input type="radio" name="mobility_profile" value="INDEPENDENT" checked>
+                <span>
+                  <span class="radio-card-title">Independent Senior / Cane</span>
+                  <span class="radio-card-desc">Standard safety baseline, trip hazards prioritized, standard door guidelines.</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="mobility_profile" value="WALKER">
+                <span>
+                  <span class="radio-card-title">Standard Walker / Rollator</span>
+                  <span class="radio-card-desc">Requires 32-inch clear openings, intermediate threshold beveling, bathroom grab clearance.</span>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="mobility_profile" value="WHEELCHAIR">
+                <span>
+                  <span class="radio-card-title">Manual or Power Wheelchair</span>
+                  <span class="radio-card-desc">Enforces strict ADA standards (32-inch doorway minimum, 36-inch continuous halls, 60-inch unobstructed rotation circles, 1:12 ramp maximums).</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">Checklist Builder — Zones to Audit</span>
+            <div id="room-checklist-pills" class="pill-grid"></div>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="toggle-mechanical-preview" type="checkbox">
+            <span>Enable 10-Second Mechanical Hum &amp; Vibration Tool (Beta Preview, 0% Score Weight)</span>
+          </label>
+
+          <button id="btn-init-audit" class="btn btn-primary" type="submit">
+            Initialize Audit Record
+          </button>
+        </form>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 3: ROOM-BY-ROOM CLEARANCE & HAZARD CAPTURE
+           ============================================================ -->
+      <section id="screen-room-audit" class="screen" aria-labelledby="room-audit-heading">
+        <div class="screen-header">
+          <h2 id="room-audit-heading" class="screen-title">Room Clearance &amp; Hazard Capture</h2>
+          <p id="room-audit-context" class="screen-subtitle"></p>
+        </div>
+
+        <nav id="room-tabs-bar" class="room-tabs-bar" aria-label="Audit Rooms"></nav>
+
+        <div class="btn-row">
+          <button id="btn-open-sensors" class="btn btn-secondary btn-sm" type="button">
+            Live Lighting &amp; Ramp Tool
+          </button>
+          <button id="btn-open-mechanical" class="btn btn-secondary btn-sm hidden" type="button">
+            10s Mechanical Hum Check
+          </button>
+          <button id="btn-jump-review" class="btn btn-secondary btn-sm" type="button">
+            Review Score
+          </button>
+        </div>
+
+        <div id="room-metrics-container" class="card"></div>
+
+        <div class="card">
+          <h3 class="card-title">Media &amp; Voice Note Capture</h3>
+          <div class="btn-row">
+            <button id="btn-take-photo" class="btn btn-secondary" type="button">
+              Take Photo
+            </button>
+            <input id="input-room-photo" type="file" accept="image/*" capture="environment" class="hidden">
+            <button id="btn-record-voice" class="btn btn-secondary" type="button">
+              Record Voice Note
+            </button>
+          </div>
+          <div id="voice-status-msg" class="screen-subtitle hidden" role="status" aria-live="polite"></div>
+          <div id="room-photo-thumbs" class="photo-thumb-row"></div>
+          <div class="form-group">
+            <label for="textarea-room-note" class="form-label">Room Field / Voice Notes</label>
+            <textarea id="textarea-room-note" class="form-textarea" placeholder="Tap 'Record Voice Note' or use native keyboard dictation / typing..."></textarea>
+          </div>
+        </div>
+
+        <button id="btn-mark-room-complete" class="btn btn-primary" type="button">
+          Mark Room Complete &amp; Advance
+        </button>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 4: LIVE CAMERA DIM-ZONE LIGHTING & RAMP SLOPE TOOL
+           ============================================================ -->
+      <section id="screen-sensors" class="screen" aria-labelledby="sensors-heading">
+        <div class="screen-header">
+          <h2 id="sensors-heading" class="screen-title">Live Lighting &amp; Ramp Slope Tool</h2>
+          <p id="sensors-room-subtitle" class="screen-subtitle"></p>
+        </div>
+
+        <div class="form-group">
+          <label for="select-sensor-room" class="form-label">Attach Reading to Room</label>
+          <select id="select-sensor-room" class="form-select"></select>
+        </div>
+
+        <div class="segmented-control" role="tablist" aria-label="Sensor Mode Switcher">
+          <button id="tab-mode-lighting" class="segment-btn active" type="button" role="tab" aria-selected="true">
+            Mode A: Dim-Zone Lighting
+          </button>
+          <button id="tab-mode-slope" class="segment-btn" type="button" role="tab" aria-selected="false">
+            Mode B: Ramp Inclinometer
+          </button>
+        </div>
+
+        <!-- Mode A: Dim-Zone Camera Analyzer -->
+        <div id="panel-mode-lighting" class="card">
+          <div class="advisory-banner" role="note">
+            <span>Screening tool only. Relative brightness estimate based on camera sensor exposure; not a calibrated photometer.</span>
+          </div>
+
+          <div class="camera-viewport">
+            <video id="lighting-video" autoplay playsinline muted></video>
+            <div class="reticle-overlay" aria-hidden="true">
+              <div class="reticle-box"></div>
+            </div>
+          </div>
+
+          <div class="camera-metrics-bar">
+            <div class="metric-readout-box">
+              <div class="metric-readout-label">Relative Brightness</div>
+              <div id="lighting-luma-val" class="metric-readout-value tabular-nums">--</div>
+            </div>
+            <div class="metric-readout-box">
+              <div class="metric-readout-label">Contrast Drop</div>
+              <div id="lighting-contrast-val" class="metric-readout-value tabular-nums">--%</div>
+            </div>
+          </div>
+
+          <div id="lighting-live-badge-wrap"></div>
+          <div id="lighting-status-msg" class="screen-subtitle" role="status" aria-live="polite">
+            Tap "Start Camera" then "Stabilize &amp; Capture (2s)" to allow auto-exposure settle.
+          </div>
+
+          <div class="btn-row">
+            <button id="btn-start-camera" class="btn btn-secondary" type="button">Start Camera</button>
+            <button id="btn-stop-camera" class="btn btn-danger" type="button">Stop Stream</button>
+          </div>
+          <button id="btn-stabilize-capture" class="btn btn-primary" type="button">
+            Stabilize &amp; Capture (2s)
+          </button>
+        </div>
+
+        <!-- Mode B: Ramp Inclinometer -->
+        <div id="panel-mode-slope" class="card hidden">
+          <button id="btn-enable-motion" class="btn btn-primary" type="button">
+            Enable Motion Sensors
+          </button>
+          <button id="btn-zero-slope" class="btn btn-secondary" type="button">
+            Zero on Known Level Surface
+          </button>
+
+          <div class="giant-slope-readout">
+            <div id="slope-ratio-readout" class="giant-slope-ratio tabular-nums">Flat (1:&gt;500)</div>
+            <div id="slope-grade-readout" class="giant-slope-sub tabular-nums">
+              Running: 0.0% (0.00°) &nbsp;|&nbsp; Cross-Slope: 0.0% (0.00°)
+            </div>
+          </div>
+
+          <div id="spirit-level-track" class="spirit-level-track" aria-label="Visual Spirit Level">
+            <div class="spirit-level-center-mark"></div>
+            <div id="spirit-level-bubble" class="spirit-level-bubble"></div>
+          </div>
+
+          <div id="slope-badges-row" class="btn-row"></div>
+          <div id="slope-status-msg" class="screen-subtitle" role="status" aria-live="polite">
+            Place phone flat along ramp surface (ADA max 1:12 running / 1:48 cross-slope).
+          </div>
+
+          <button id="btn-save-slope" class="btn btn-primary" type="button">
+            Hold &amp; Save Measurement
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 5: OPTIONAL 10-SECOND MECHANICAL ACOUSTIC & VIBRATION SCREEN
+           ============================================================ -->
+      <section id="screen-mechanical" class="screen" aria-labelledby="mech-heading">
+        <div class="screen-header">
+          <h2 id="mech-heading" class="screen-title">10-Second Mechanical Hum &amp; Vibration</h2>
+          <p class="screen-subtitle">Optional Phase-2 Beta Preview — 0% impact on safety score.</p>
+        </div>
+
+        <div class="advisory-banner" role="note">
+          <span>Beta Screening Preview. Non-diagnostic HVAC and appliance maintenance screening tool.</span>
+        </div>
+
+        <div class="card">
+          <span class="form-label">Target Appliance / Mechanical Unit</span>
+          <div id="mech-target-pills" class="pill-grid" role="radiogroup" aria-label="Target Unit"></div>
+
+          <div class="mech-trigger-wrap">
+            <button id="btn-start-mech-test" class="countdown-ring-btn tabular-nums" type="button">
+              <span id="mech-countdown-label">Start 10-Second Test</span>
+              <span id="mech-countdown-sec" style="font-size:1.45rem;margin-top:4px;">10.0s</span>
+            </button>
+          </div>
+
+          <div>
+            <div class="form-label" style="margin-bottom:6px;">Audio Frequency Spectrum (60 Hz &amp; 120 Hz Highlighted)</div>
+            <div id="mech-spectrum-bars" class="spectrum-bars" aria-hidden="true"></div>
+          </div>
+
+          <div class="camera-metrics-bar">
+            <div class="metric-readout-box">
+              <div class="metric-readout-label">Tri-Axial IMU RMS</div>
+              <div id="mech-rms-val" class="metric-readout-value tabular-nums">0.000g</div>
+            </div>
+            <div class="metric-readout-box">
+              <div class="metric-readout-label">60/120 Hz Peak</div>
+              <div id="mech-peak-val" class="metric-readout-value tabular-nums">+0.0 dB</div>
+            </div>
+          </div>
+
+          <div id="mech-result-card" class="card hidden" style="background:var(--surface-slate);"></div>
+
+          <button id="btn-attach-mech-appendix" class="btn btn-primary hidden" type="button">
+            Attach to Report Appendix (0% Impact on Safety Score)
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 6: REVIEW & 0-100 DWELLSAFE SCORE SUMMARY
+           ============================================================ -->
+      <section id="screen-review" class="screen" aria-labelledby="review-heading">
+        <div class="screen-header">
+          <h2 id="review-heading" class="screen-title">Review &amp; DwellSafe Score Summary</h2>
+          <p id="review-subtitle" class="screen-subtitle"></p>
+        </div>
+
+        <div class="card">
+          <div class="score-ring-container">
+            <svg class="score-svg" viewBox="0 0 140 140" role="img" aria-label="DwellSafe Readiness Score">
+              <circle cx="70" cy="70" r="58" fill="none" stroke="#E6EDF4" stroke-width="12"/>
+              <circle id="review-score-arc" cx="70" cy="70" r="58" fill="none" stroke="#0F2537" stroke-width="12"
+                stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="364.42"
+                transform="rotate(-90 70 70)"/>
+              <text id="review-score-text" x="70" y="68" text-anchor="middle" font-size="34" font-weight="900" fill="#0F2537" class="tabular-nums">0</text>
+              <text x="70" y="90" text-anchor="middle" font-size="11" font-weight="800" fill="#2D4052">OUT OF 100</text>
+            </svg>
+            <div id="review-score-tier-badge"></div>
+          </div>
+
+          <div id="review-safety-gate-banner" class="advisory-banner hazard-banner hidden"></div>
+          <div id="review-subscores-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+
+        <div id="review-findings-accordions" style="display:flex;flex-direction:column;gap:10px;"></div>
+
+        <button id="btn-proceed-report" class="btn btn-primary" type="button">
+          Proceed to Client PDF Generation
+        </button>
+      </section>
+
+      <!-- ============================================================
+           SCREEN 7: BRANDED ADVISORY PDF REPORT PREVIEW & EXPORT
+           ============================================================ -->
+      <section id="screen-report" class="screen" aria-labelledby="report-heading">
+        <div class="screen-header no-print">
+          <h2 id="report-heading" class="screen-title">Branded Advisory PDF Preview</h2>
+          <p class="screen-subtitle">Verify findings, photos, and legal disclaimer before export.</p>
+        </div>
+
+        <div class="card no-print">
+          <button id="btn-download-pdf" class="btn btn-primary" type="button">
+            Download Branded PDF Report
+          </button>
+          <div class="btn-row">
+            <button id="btn-print-report" class="btn btn-secondary" type="button">
+              Print via System Dialog
+            </button>
+            <button id="btn-export-json-report" class="btn btn-secondary" type="button">
+              Export Local Database Backup (.json)
+            </button>
+          </div>
+        </div>
+
+        <article id="report-preview-container" class="report-preview-sheet" aria-label="Compiled Advisory Report"></article>
+      </section>
+    </main>
+
+    <!-- Pinned Legal Privacy Footer -->
+    <footer class="app-footer" role="contentinfo">
+      100% On-Device Processing. No Health or Location Data Leaves This Device.
+    </footer>
+  </div>
+
+  <!-- Inspector Profile Modal -->
+  <div id="modal-profile" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-dialog">
+      <h2 id="profile-modal-title" class="screen-title">Inspector Profile</h2>
+      <p class="screen-subtitle">Saved locally on this device and stamped onto exported PDF reports.</p>
+      <form id="form-inspector-profile" style="display:flex;flex-direction:column;gap:10px;">
+        <div class="form-group">
+          <label for="prof-name" class="form-label">Inspector Name</label>
+          <input id="prof-name" class="form-input" type="text" placeholder="e.g., Jane Doe, OTR/L, CAPS">
+        </div>
+        <div class="form-group">
+          <label for="prof-org" class="form-label">Organization Name</label>
+          <input id="prof-org" class="form-input" type="text" placeholder="Harrison Arbitrage LLC — DwellSafe">
+        </div>
+        <div class="form-group">
+          <label for="prof-certs" class="form-label">Certifications / Credentials</label>
+          <input id="prof-certs" class="form-input" type="text" placeholder="CAPS, Licensed Home Inspector">
+        </div>
+        <div class="form-group">
+          <label for="prof-phone" class="form-label">Phone</label>
+          <input id="prof-phone" class="form-input" type="tel" placeholder="(555) 123-4567">
+        </div>
+        <div class="form-group">
+          <label for="prof-email" class="form-label">Email</label>
+          <input id="prof-email" class="form-input" type="email" placeholder="inspector@example.com">
+        </div>
+        <div class="form-group">
+          <label for="prof-logo" class="form-label">Custom Brand Logo (Optional JPEG/PNG)</label>
+          <input id="prof-logo" class="form-input" type="file" accept="image/*">
+        </div>
+        <div class="btn-row">
+          <button id="btn-cancel-profile" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit" style="flex:1;">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="modal-confirm-delete" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-dialog">
+      <h2 id="delete-modal-title" class="screen-title">Delete Assessment?</h2>
+      <p id="delete-modal-desc" class="screen-subtitle">This permanently removes the audit, measurements, lighting readings, and photos from this device.</p>
+      <div class="btn-row">
+        <button id="btn-cancel-delete" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="btn-confirm-delete" class="btn btn-danger" type="button">Delete Permanently</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
