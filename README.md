@@ -1,3 +1,15 @@
+# DwellSafe v1.1.0 — Aging-in-Place & ADA Home Auditor PWA
+
+**Developer:** Harrison AI Agents (`https://harrisonaiagents.com`)  
+**Publisher:** Harrison Arbitrage LLC (`HA_LLC`, D-U-N-S `14-199-8871`)  
+**Live HTTPS URL:** `https://shokubaiclaw.github.io/DwellSafe/`
+
+## v1.1.0 Standardization & Bugfix Highlights
+- **Critical Fix:** Moved `js/sw.js` to root `sw.js` (`dwellsafe-pwa-v1.1.0`) and added `{ ignoreSearch: true }` to `caches.match()` so offline caching and PWA installability work properly on GitHub Pages.
+- Added `<meta name="description">`, `<meta name="app-version" content="1.1.0">`, and a Content Security Policy `<meta>` lock to `index.html`.
+- Updated attribution across the app shell, manifest, and PDF exports to the 2-layer model (`Developer: Harrison AI Agents` / `Publisher: Harrison Arbitrage LLC, D-U-N-S 14-199-8871`) and split `any` / `maskable` manifest icons.
+- Added descriptive `README.md` documentation to every directory.
+
 # DwellSafe v1.0.1 — Phase-1 Web-First Mobile PWA
 
 **Organization:** Harrison Arbitrage LLC  

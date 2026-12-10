@@ -1,5 +1,7 @@
-/* DwellSafe Phase-1 Cache-First Service Worker (GitHub Pages subpath-safe) */
-const CACHE_NAME = 'dwellsafe-pwa-v1.0.1';
+/* DwellSafe Phase-1 Cache-First Service Worker (v1.1.0 — Root Scope for GitHub Pages)
+ * Developer: Harrison AI Agents | Publisher: Harrison Arbitrage LLC (D-U-N-S 14-199-8871)
+ */
+const CACHE_NAME = 'dwellsafe-pwa-v1.1.0';
 
 const CORE_ASSETS = [
   './',
@@ -45,7 +47,7 @@ self.addEventListener('fetch', (event) => {
   if (requestUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
+    caches.match(event.request, { ignoreSearch: true }).then((cachedResponse) => {
       if (cachedResponse) {
         return cachedResponse;
       }

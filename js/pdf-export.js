@@ -14,7 +14,7 @@ import {
 } from './rules-engine.js';
 
 export const LOCKED_LEGAL_DISCLAIMER =
-  'ADVISORY SCREENING DISCLAIMER (NON-CERTIFICATION): This DwellSafe report is an advisory aging-in-place and accessibility screening summary generated 100% on-device by Harrison Arbitrage LLC software. It does NOT constitute an architectural, structural, electrical, HVAC, medical, or legal ADA/Fair Housing compliance certification or engineering inspection. Camera-based Dim-Zone lighting readings are estimated relative brightness indicators derived from consumer camera exposure and are NOT calibrated photometer (Lux/Foot-Candle) measurements. Optional 10-second mechanical hum and vibration screenings are non-diagnostic beta previews with zero (0%) impact on the DwellSafe Readiness Score. Before performing structural modifications, ramp construction, or electrical/mechanical repairs, verify all dimensions and conditions with a licensed Occupational Therapist (OT), Certified Aging-in-Place Specialist (CAPS), licensed home inspector, or qualified contractor/engineer.';
+  'ADVISORY SCREENING DISCLAIMER (NON-CERTIFICATION): This DwellSafe report is an advisory aging-in-place and accessibility screening summary generated 100% on-device by Harrison AI Agents (Published by Harrison Arbitrage LLC, D-U-N-S 14-199-8871) software. It does NOT constitute an architectural, structural, electrical, HVAC, medical, or legal ADA/Fair Housing compliance certification or engineering inspection. Camera-based Dim-Zone lighting readings are estimated relative brightness indicators derived from consumer camera exposure and are NOT calibrated photometer (Lux/Foot-Candle) measurements. Optional 10-second mechanical hum and vibration screenings are non-diagnostic beta previews with zero (0%) impact on the DwellSafe Readiness Score. Before performing structural modifications, ramp construction, or electrical/mechanical repairs, verify all dimensions and conditions with a licensed Occupational Therapist (OT), Certified Aging-in-Place Specialist (CAPS), licensed home inspector, or qualified contractor/engineer.';
 
 const COLORS = {
   navy: [15, 37, 55],
@@ -108,7 +108,7 @@ export async function generateAdvisoryPDF(bundle, options = { download: true }) 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(9.5);
   doc.setTextColor(219, 234, 254);
-  const orgLine = inspector_profile.organization_name || 'Harrison Arbitrage LLC — DwellSafe';
+  const orgLine = inspector_profile.organization_name || 'Harrison AI Agents (Published by Harrison Arbitrage LLC, D-U-N-S 14-199-8871) — DwellSafe';
   doc.text(orgLine, titleX, 55);
 
   const inspectorMeta = [
@@ -528,7 +528,7 @@ export async function generateAdvisoryPDF(bundle, options = { download: true }) 
     doc.setFontSize(8);
     doc.setTextColor(...COLORS.muted);
     doc.text(
-      '100% On-Device Generated — Harrison Arbitrage LLC | DwellSafe Phase-1 Mobile PWA',
+      '100% On-Device Generated — Harrison AI Agents (Published by Harrison Arbitrage LLC, D-U-N-S 14-199-8871) | DwellSafe Phase-1 Mobile PWA',
       margin,
       pageH - 22
     );

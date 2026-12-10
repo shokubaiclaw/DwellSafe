@@ -1013,7 +1013,7 @@ async function renderReportPreviewScreen() {
   $('report-preview-container').innerHTML = `
     <div class="report-header-block">
       <div style="font-size:1.2rem;font-weight:900;">DwellSafe Advisory Home Assessment</div>
-      <div style="font-size:0.85rem;opacity:0.92;">${escapeHtml(inspector_profile.organization_name || 'Harrison Arbitrage LLC — DwellSafe')}</div>
+      <div style="font-size:0.85rem;opacity:0.92;">${escapeHtml(inspector_profile.organization_name || 'Harrison AI Agents (Published by Harrison Arbitrage LLC, D-U-N-S 14-199-8871) — DwellSafe')}</div>
       ${inspectorLine ? `<div style="font-size:0.78rem;opacity:0.85;margin-top:4px;">${escapeHtml(inspectorLine)}</div>` : ''}
     </div>
 
@@ -1177,7 +1177,7 @@ function bindEvents() {
     e.preventDefault();
     await saveInspectorProfile({
       inspector_name: $('prof-name').value.trim(),
-      organization_name: $('prof-org').value.trim() || 'Harrison Arbitrage LLC — DwellSafe',
+      organization_name: $('prof-org').value.trim() || 'Harrison AI Agents (Published by Harrison Arbitrage LLC, D-U-N-S 14-199-8871) — DwellSafe',
       certifications: $('prof-certs').value.trim(),
       phone: $('prof-phone').value.trim(),
       email: $('prof-email').value.trim(),
