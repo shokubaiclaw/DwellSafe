@@ -4,13 +4,22 @@
    ========================================================================== */
 
 :root {
-  --navy-primary: #0F2537;
-  --navy-dark: #091825;
-  --navy-accent: #1B3B55;
+  --slate-primary: #2b4c6f;
+  --slate-accent: #3b628b;
+  --gold-primary: #c5a059;
+  --gold-light: #e8d08d;
+  --gold-dark: #b08d44;
+  --silver-mid: #a9a9a9;
+  --silver-dark: #7d8287;
+  --silver-light: #e2e5e8;
+
+  --navy-primary: #2b4c6f;
+  --navy-dark: #0F2537;
+  --navy-accent: #3b628b;
   --surface-white: #FFFFFF;
   --surface-slate: #F4F7FA;
-  --surface-muted: #E6EDF4;
-  --border-strong: #94A3B8;
+  --surface-muted: #e2e5e8;
+  --border-strong: #7d8287;
   --border-subtle: #CBD5E1;
   --text-primary: #0F2537;
   --text-secondary: #2D4052;
@@ -82,7 +91,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  box-shadow: 0 2px 6px rgba(9, 24, 37, 0.25);
+  border-bottom: 2px solid var(--gold-primary);
+  box-shadow: 0 2px 6px rgba(15, 37, 55, 0.25);
 }
 
 .nav-left {

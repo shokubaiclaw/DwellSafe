@@ -1,4 +1,4 @@
-# DwellSafe — Phase-1 Web-First Mobile PWA
+# DwellSafe v1.0.1 — Phase-1 Web-First Mobile PWA
 
 **Organization:** Harrison Arbitrage LLC  
 **Product:** DwellSafe (Aging-in-Place & ADA Home Accessibility Auditor + Senior Fall-Hazard Lighting Check + On-Device Branded PDF Report Generator + Phase-2 Preview Mechanical Hum/Vibration Toggle)  
@@ -12,7 +12,7 @@
 DwellSafe Phase-1 is a **100% zero-backend, offline-capable static Mobile PWA** built with vanilla HTML5, CSS3, and ES Modules. All assessments, measurements, photos, voice notes, and PDF reports are processed and stored exclusively on-device in IndexedDB (`DwellSafeDB` v1). No health, client, or location data ever leaves the device.
 
 ### Key Capabilities
-- **WCAG 2.1 AAA High-Contrast Clinical Navy UI (`#0F2537`):** Single-column mobile-first layout tuned for `360px–430px` screens, `tabular-nums` sensor readouts, `48px+` touch targets (`56px` primary CTAs), and triple-encoded status badges (**Green / Circle-Check / PASS**, **Amber / Triangle-Alert / MARGINAL**, **Red / Octagon-Stop / HAZARD**).
+- **WCAG 2.1 AAA High-Contrast Slate Blue / Heraldic Gold / Silver UI (`#2b4c6f` / `#c5a059` / `#0F2537`):** Single-column mobile-first layout tuned for `360px–430px` screens, `tabular-nums` sensor readouts, `48px+` touch targets (`56px` primary CTAs), and triple-encoded status badges (**Green / Circle-Check / PASS**, **Amber / Triangle-Alert / MARGINAL**, **Red / Octagon-Stop / HAZARD**).
 - **7 Mobile-First Screens:** Assessments Dashboard, New Home Audit & Mobility Profile Setup, Room-by-Room Clearance & Hazard Capture, Live Dim-Zone Lighting & Ramp Inclinometer Tool, Optional 10-Second Mechanical Acoustic & Vibration Screen, Review & 0–100 DwellSafe Score Summary, and Branded Advisory PDF Preview & Export.
 - **Deterministic ADA & Aging-in-Place Rules Engine:** Three-Zone Confidence Bands across `Independent Senior / Cane`, `Standard Walker / Rollator`, and `Manual or Power Wheelchair` profiles, dynamic single-story weight redistribution (`45% / 30% / 0% / 25%`), and the **Safety Gating Rule** (caps score at `64` if an unmitigated Red hazard persists in Stair Riser Variance, Ramp Running Slope, or Entry Door Width).
 - **Live Browser Sensors:**

@@ -7,7 +7,7 @@
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#F4F7FA",
-  "theme_color": "#0F2537",
+  "theme_color": "#2b4c6f",
   "categories": ["utilities", "productivity", "medical"],
   "icons": [
     {
