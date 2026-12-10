@@ -1,5 +1,5 @@
 /* DwellSafe Phase-1 Cache-First Service Worker (GitHub Pages subpath-safe) */
-const CACHE_NAME = 'dwellsafe-pwa-v1.0.0';
+const CACHE_NAME = 'dwellsafe-pwa-v1.0.1';
 
 const CORE_ASSETS = [
   './',
